@@ -2,26 +2,26 @@
 
 ## Overview
 
-pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
+This workspace is a pnpm monorepo. The active user-facing product is the `dress-dashboard` React/Vite app, branded as Atelier, served at `/`.
 
-## Stack
+## Dress Dashboard
 
-- **Monorepo tool**: pnpm workspaces
-- **Node.js version**: 24
-- **Package manager**: pnpm
-- **TypeScript version**: 5.9
-- **API framework**: Express 5
-- **Database**: PostgreSQL + Drizzle ORM
-- **Validation**: Zod (`zod/v4`), `drizzle-zod`
-- **API codegen**: Orval (from OpenAPI spec)
-- **Build**: esbuild (CJS bundle)
+- Frontend-only boutique dashboard demo.
+- Uses fixed in-browser dummy data in `artifacts/dress-dashboard/src/lib/dummyApi.ts`.
+- No backend or database is required for the demo; old API/server code remains only as future reference.
+- Demo users:
+  - CMS admin: `cms@demo.com` / `password123`
+  - Store admin: `store@demo.com` / `password123`
+- CMS admin sees global analytics and can manage all stores.
+- Store admin is scoped to their own `storeId` and sees only that store's analytics, categories, and products.
+- Auth state is persisted with Zustand in browser localStorage.
 
-## Key Commands
+## Current Workflows
 
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- `pnpm --filter @workspace/api-server run dev` — run API server locally
+- `artifacts/dress-dashboard: web` runs the dashboard preview.
+- `artifacts/mockup-sandbox: Component Preview Server` is available for design previews.
 
-See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+## Notes
+
+- The API artifact service registration has been disabled so the project runs as frontend-only.
+- Dummy data is stored in browser localStorage under `atelier-dummy-data`.

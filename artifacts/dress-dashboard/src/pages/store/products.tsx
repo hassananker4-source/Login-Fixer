@@ -11,8 +11,8 @@ import {
   useDeleteProduct,
   useUpdateProductStatus,
   getListProductsQueryKey,
-} from "@workspace/api-client-react";
-import type { Product } from "@workspace/api-client-react";
+} from "@/lib/dummyApi";
+import type { Product } from "@/lib/dummyApi";
 import { useAuthStore } from "@/store/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

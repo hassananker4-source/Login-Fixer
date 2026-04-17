@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { useLogout } from '@workspace/api-client-react';
+import { useLogout } from '@/lib/dummyApi';
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const { user, logout: clearAuth } = useAuthStore();

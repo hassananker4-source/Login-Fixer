@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { format, subDays } from "date-fns";
+import { subDays } from "date-fns";
 import {
   useGetGlobalAnalytics,
   useGetGlobalMonthlyTrends,
   useGetTopStores,
-} from "@workspace/api-client-react";
+} from "@/lib/dummyApi";
 import {
   Card,
   CardContent,

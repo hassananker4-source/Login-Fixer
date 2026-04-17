@@ -10,8 +10,8 @@ import {
   useDeleteStore,
   useUpdateStoreStatus,
   getListStoresQueryKey,
-} from "@workspace/api-client-react";
-import type { Store, CreateStoreBody, UpdateStoreBody } from "@workspace/api-client-react";
+} from "@/lib/dummyApi";
+import type { Store, CreateStoreBody, UpdateStoreBody } from "@/lib/dummyApi";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -73,7 +73,7 @@ export default function CmsStores() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState<"active" | "inactive" | "">("");
+  const [statusFilter, setStatusFilter] = useState<"active" | "inactive" | "all">("all");
   const [page, setPage] = useState(1);
   const [editingStore, setEditingStore] = useState<Store | null>(null);
   const [showForm, setShowForm] = useState(false);
@@ -83,7 +83,7 @@ export default function CmsStores() {
     page,
     limit: 10,
     ...(search ? { search } : {}),
-    ...(statusFilter ? { status: statusFilter as "active" | "inactive" } : {}),
+    ...(statusFilter !== "all" ? { status: statusFilter as "active" | "inactive" } : {}),
   };
 
   const { data, isLoading } = useListStores(params);
@@ -209,7 +209,7 @@ export default function CmsStores() {
               <SelectValue placeholder="All statuses" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">All statuses</SelectItem>
+              <SelectItem value="all">All statuses</SelectItem>
               <SelectItem value="active">Active</SelectItem>
               <SelectItem value="inactive">Inactive</SelectItem>
             </SelectContent>

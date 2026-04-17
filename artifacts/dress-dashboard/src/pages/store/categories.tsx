@@ -9,8 +9,8 @@ import {
   useUpdateCategory,
   useDeleteCategory,
   getListCategoriesQueryKey,
-} from "@workspace/api-client-react";
-import type { Category } from "@workspace/api-client-react";
+} from "@/lib/dummyApi";
+import type { Category } from "@/lib/dummyApi";
 import { useAuthStore } from "@/store/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

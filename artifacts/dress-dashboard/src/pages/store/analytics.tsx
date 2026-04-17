@@ -2,7 +2,7 @@ import {
   useGetStoreAnalytics,
   useGetCategoryDistribution,
   useGetInventoryStatus,
-} from "@workspace/api-client-react";
+} from "@/lib/dummyApi";
 import { useAuthStore } from "@/store/auth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";

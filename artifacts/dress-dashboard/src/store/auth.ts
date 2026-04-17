@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { User } from '@workspace/api-client-react';
+import type { User } from '@/lib/dummyApi';
 
 interface AuthState {
   user: User | null;
