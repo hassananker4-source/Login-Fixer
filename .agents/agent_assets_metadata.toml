@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "EJZGEsepHHnhk1yvzsfrH"
+uri = "file://api-requirements.md"
+type = "text"
+title = "Atelier Dashboard API Requirements"
