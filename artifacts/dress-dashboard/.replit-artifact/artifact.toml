@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Dress Dashboard"
+version = "1.0.0"
+id = "artifacts/dress-dashboard"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 26224
+
+[services.development]
+run = "pnpm --filter @workspace/dress-dashboard run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/dress-dashboard", "run", "build" ]
+publicDir = "artifacts/dress-dashboard/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26224"
+BASE_PATH = "/"
